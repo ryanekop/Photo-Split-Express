@@ -1,0 +1,376 @@
+# Photo Split Express - Windows Version Specification
+
+## Technology Stack
+- **Framework**: .NET 8.0
+- **UI**: WPF (Windows Presentation Foundation) with Modern UI/Material Design
+- **Language**: C#
+- **Architecture**: MVVM Pattern
+- **Auto-Update**: NetSparkle
+
+---
+
+## Core Features
+
+### 1. Multiple Folder Selection
+- User dapat memilih banyak folder sekaligus via File Dialog
+- Drag & drop folder dari Windows Explorer
+- List view menampilkan folder yang dipilih dengan tombol hapus (X)
+- Tombol "Clear Folders" untuk menghapus semua
+
+### 2. File Type Options
+- Checkbox "Include JPEG" (default: checked)
+- Checkbox "Include RAW" (default: checked)
+- Checkbox "Process Subfolders (recursive)" (default: unchecked)
+
+### 3. Split Functionality
+- Tombol "Split Now" untuk memulai proses
+- Progress bar dengan persentase
+- Buat folder `JPEG/` dan `RAW/` di dalam setiap source folder
+- Pindahkan file sesuai extension:
+  - **JPEG**: `.jpg`, `.jpeg`
+  - **RAW**: `.arw`, `.nef`, `.cr2`, `.cr3`, `.rw2`, `.nrw`, `.raf`, `.dng`
+- Handle duplicate filename (tambah suffix random)
+- Skip hidden files dan folder JPEG/RAW yang sudah ada
+
+### 4. Activity Log
+- Real-time log dengan timestamp
+- Icon per log type: ℹ️ Info, ✅ Success, ⚠️ Warning, ❌ Error
+- Auto-scroll ke log terbaru
+- Tombol "Clear Log"
+
+### 5. Drag & Drop
+- Overlay muncul saat user drag folder ke window
+- Visual feedback dengan dashed border dan icon
+- Validasi: hanya terima folder, tolak file
+
+### 6. Bilingual Localization
+- Support Bahasa Indonesia dan English
+- Dropdown/toggle untuk switch bahasa
+- Persist language preference ke settings
+
+### 7. License System
+Integrasi dengan Google Apps Script API (sama dengan Mac)
+
+**Endpoint**: `POST` ke license API
+
+**Payload**:
+```json
+{
+  "action": "activate" | "check",
+  "hash": "SHA256 of serial",
+  "deviceId": "unique Windows device ID",
+  "deviceType": "Windows",
+  "appName": "PhotoSplitExpress"
+}
+```
+
+- Store license di Windows Registry atau encrypted local file
+- Tampilkan license activation dialog saat pertama kali buka
+
+### 8. Persistence
+Simpan settings ke `%AppData%/PhotoSplitExpress/settings.json`:
+- Last selected folders
+- Include JPEG/RAW preferences
+- Process Subfolders preference
+- Selected language
+
+---
+
+## UI Layout
+
+```
+┌─────────────────────────────────────────────────────┐
+│ [App Icon] Photo Split Express                      │
+│            Split Photos in Seconds.    [ID🇮🇩|EN🇺🇸] │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│ 📁 Folder Sumber (3)              [+ Tambah Folder] │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │ 📂 Wedding                               [❌]   │ │
+│ │ 📂 Birthday                              [❌]   │ │
+│ │ 📂 Graduation                            [❌]   │ │
+│ └─────────────────────────────────────────────────┘ │
+│                                                     │
+│ ⚙️ Tipe File                                        │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │ ☑️ Sertakan JPEG    ☑️ Sertakan RAW              │ │
+│ │ ─────────────────────────────────────────────── │ │
+│ │ ☐ Proses Subfolder (rekursif)                   │ │
+│ └─────────────────────────────────────────────────┘ │
+│                                                     │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │         ✂️ Pisahkan Sekarang                     │ │
+│ └─────────────────────────────────────────────────┘ │
+│                                                     │
+│ 📋 Log Aktivitas                                    │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │ ℹ️ Starting split process...         14:30:01   │ │
+│ │ ✅ Wedding: 25 files moved           14:30:05   │ │
+│ │ ✅ Birthday: 18 files moved          14:30:08   │ │
+│ └─────────────────────────────────────────────────┘ │
+│                                                     │
+│ [🗑️ Bersihkan Log] [🗂️ Bersihkan Folder] [📂 Buka] │
+├─────────────────────────────────────────────────────┤
+│ Copyright © 2026 | @ryanekopram | Made in Indonesia │
+└─────────────────────────────────────────────────────┘
+```
+
+---
+
+## Project Structure
+
+```
+PhotoSplitExpress/
+├── PhotoSplitExpress.sln
+├── PhotoSplitExpress/
+│   ├── App.xaml
+│   ├── App.xaml.cs
+│   ├── MainWindow.xaml
+│   ├── MainWindow.xaml.cs
+│   ├── ViewModels/
+│   │   └── MainViewModel.cs
+│   ├── Services/
+│   │   ├── SplitService.cs
+│   │   ├── LicenseService.cs
+│   │   ├── LanguageService.cs
+│   │   └── UpdateService.cs
+│   ├── Models/
+│   │   ├── LogEntry.cs
+│   │   └── AppSettings.cs
+│   ├── Resources/
+│   │   ├── Styles.xaml
+│   │   └── Strings/
+│   │       ├── Strings.id.resx
+│   │       └── Strings.en.resx
+│   └── Assets/
+│       └── icon.ico
+└── README.md
+```
+
+---
+
+## NuGet Packages
+
+```xml
+<ItemGroup>
+  <!-- MVVM -->
+  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+  
+  <!-- UI -->
+  <PackageReference Include="MaterialDesignThemes" Version="5.0.0" />
+  
+  <!-- JSON -->
+  <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  
+  <!-- Auto-Update -->
+  <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="2.3.0" />
+  <PackageReference Include="NetSparkleUpdater.UI.WPF" Version="2.3.0" />
+</ItemGroup>
+```
+
+---
+
+## NetSparkle Auto-Update Integration
+
+### 1. Install NuGet Packages
+```bash
+dotnet add package NetSparkleUpdater.SparkleUpdater
+dotnet add package NetSparkleUpdater.UI.WPF
+```
+
+### 2. Create UpdateService.cs
+```csharp
+using NetSparkleUpdater;
+using NetSparkleUpdater.SignatureVerifiers;
+using NetSparkleUpdater.UI.WPF;
+
+public class UpdateService
+{
+    private SparkleUpdater _sparkle;
+    
+    public void Initialize()
+    {
+        // Ed25519 signature verification (same as Sparkle macOS)
+        var signatureVerifier = new Ed25519Checker(
+            NetSparkleUpdater.Enums.SecurityMode.Strict,
+            "YOUR_PUBLIC_ED25519_KEY_HERE" // Same key as SUPublicEDKey in macOS
+        );
+        
+        _sparkle = new SparkleUpdater(
+            "https://gist.githubusercontent.com/ryanekop/YOUR_GIST_ID/raw/photosplitexpress.appcast-windows.xml",
+            signatureVerifier
+        )
+        {
+            UIFactory = new UIFactory(),
+            RelaunchAfterUpdate = true,
+            ShowsUIOnMainThread = true
+        };
+    }
+    
+    public async Task CheckForUpdatesAsync()
+    {
+        await _sparkle.CheckForUpdatesAtUserRequest();
+    }
+    
+    public void CheckForUpdatesInBackground()
+    {
+        _sparkle.StartLoop(true, TimeSpan.FromHours(24));
+    }
+    
+    public void Cleanup()
+    {
+        _sparkle?.Dispose();
+    }
+}
+```
+
+### 3. Initialize in App.xaml.cs
+```csharp
+public partial class App : Application
+{
+    private UpdateService _updateService;
+    
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        
+        _updateService = new UpdateService();
+        _updateService.Initialize();
+        _updateService.CheckForUpdatesInBackground();
+    }
+    
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _updateService?.Cleanup();
+        base.OnExit(e);
+    }
+}
+```
+
+### 4. Add Menu Item for Manual Check
+```csharp
+// In MainViewModel.cs
+public ICommand CheckForUpdatesCommand => new RelayCommand(async () =>
+{
+    await _updateService.CheckForUpdatesAsync();
+});
+```
+
+### 5. Windows Appcast XML Format
+Create `photosplitexpress.appcast-windows.xml`:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Photo Split Express Windows</title>
+    <language>en</language>
+    <item>
+      <title>Version 1.1</title>
+      <pubDate>Sat, 01 Feb 2026 16:00:00 +0700</pubDate>
+      <sparkle:version>1.1.0</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:os>windows</sparkle:os>
+      <description>
+        <![CDATA[
+        <h2>What's New</h2>
+        <ul>
+          <li>Multi-folder selection</li>
+          <li>Drag & drop support</li>
+          <li>Recursive subfolder processing</li>
+          <li>JPEG/RAW filter options</li>
+          <li>Bilingual support (ID/EN)</li>
+        </ul>
+        ]]>
+      </description>
+      <enclosure 
+        url="https://github.com/ryanekop/Photo-Split-Express/releases/download/1.1-Win/PhotoSplitExpress-1.1-Setup.exe"
+        sparkle:version="1.1.0"
+        sparkle:os="windows"
+        length="15000000"
+        type="application/octet-stream"
+        sparkle:signature="ED25519_SIGNATURE_HERE" />
+    </item>
+  </channel>
+</rss>
+```
+
+### 6. Sign Updates with Ed25519
+Generate key pair:
+```bash
+# Using NetSparkle tool
+dotnet tool install --global NetSparkleUpdater.Tools
+
+# Generate keys
+netsparkle-generate-keys
+
+# Sign the update file
+netsparkle-generate-appcast -a PhotoSplitExpress-1.1-Setup.exe -e ed25519 -k private_key.pem
+```
+
+---
+
+## License API Configuration
+
+```csharp
+public static class Configuration
+{
+    public const string LicenseAPI = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+    public const string AppName = "PhotoSplitExpress";
+    public const string AppcastURL = "https://gist.githubusercontent.com/ryanekop/YOUR_GIST_ID/raw/photosplitexpress.appcast-windows.xml";
+    public const string PublicKey = "YOUR_ED25519_PUBLIC_KEY";
+}
+```
+
+---
+
+## Device ID Generation (Windows)
+
+```csharp
+using System.Management;
+using System.Security.Cryptography;
+
+public static string GetDeviceId()
+{
+    string hwid = "";
+    
+    // Get CPU ID
+    using (var mc = new ManagementClass("Win32_Processor"))
+    {
+        foreach (var mo in mc.GetInstances())
+        {
+            hwid += mo["ProcessorId"]?.ToString() ?? "";
+            break;
+        }
+    }
+    
+    // Get Motherboard Serial
+    using (var mc = new ManagementClass("Win32_BaseBoard"))
+    {
+        foreach (var mo in mc.GetInstances())
+        {
+            hwid += mo["SerialNumber"]?.ToString() ?? "";
+            break;
+        }
+    }
+    
+    // Hash it
+    using (var sha = SHA256.Create())
+    {
+        var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(hwid));
+        return Convert.ToBase64String(bytes);
+    }
+}
+```
+
+---
+
+## Summary
+
+| Feature | Mac (Swift) | Windows (C#) |
+|---------|-------------|--------------|
+| Auto-Update | Sparkle | NetSparkle |
+| Appcast | sparkle format | sparkle format (compatible) |
+| Signature | Ed25519 | Ed25519 |
+| License API | Same GAS endpoint | Same GAS endpoint |
+| App Name | `PhotoSplitExpress` | `PhotoSplitExpress` |
+| Device Type | `Mac` | `Windows` |

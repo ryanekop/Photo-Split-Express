@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!-- App Title -->
+    <system:String x:Key="AppTitle">Photo Split Express</system:String>
+    <system:String x:Key="AppTagline">Split Photos in Seconds.</system:String>
+    <system:String x:Key="AppVersion">Version 1.1</system:String>
+    
+    <!-- Header -->
+    <system:String x:Key="LanguageButton">🌐 Language</system:String>
+    
+    <!-- Folders Section -->
+    <system:String x:Key="SourceFoldersHeader">📁 Source Folders</system:String>
+    <system:String x:Key="AddFolderButton">+ Add Folder</system:String>
+    <system:String x:Key="DragDropHint">Drag and drop folders here...</system:String>
+    <system:String x:Key="DragDropOverlay">📁 Drop folders here...</system:String>
+    
+    <!-- Settings -->
+    <system:String x:Key="FileTypeHeader">⚙️ File Type</system:String>
+    <system:String x:Key="IncludeJpeg">Include JPEG</system:String>
+    <system:String x:Key="IncludeRaw">Include RAW</system:String>
+    <system:String x:Key="ProcessSubfolders">Process Subfolders (recursive)</system:String>
+    
+    <!-- Split Button -->
+    <system:String x:Key="SplitButton">✂️ Split Now</system:String>
+    
+    <!-- Log Section -->
+    <system:String x:Key="ActivityLogHeader">📋 Activity Log</system:String>
+    
+    <!-- Footer Buttons -->
+    <system:String x:Key="ClearLogButton">🗑️ Clear Log</system:String>
+    <system:String x:Key="ClearFoldersButton">📁 Clear Folders</system:String>
+    <system:String x:Key="OpenDestinationButton">📂 Open Destination</system:String>
+    
+    <!-- Log Messages -->
+    <system:String x:Key="LogStarting">Starting split process. Total files: {0}</system:String>
+    <system:String x:Key="LogCompleted">Split process completed.</system:String>
+    <system:String x:Key="LogMoved">{0}: {1} files moved</system:String>
+    <system:String x:Key="LogError">Error processing {0}: {1}</system:String>
+    <system:String x:Key="LogNoFolders">No folders selected.</system:String>
+    <system:String x:Key="LogFolderAdded">Folder added: {0}</system:String>
+    
+    <!-- Activation Window -->
+    <system:String x:Key="WelcomeTitle">Photo Split Express</system:String>
+    <system:String x:Key="EnterSerialNumber">Enter Serial Number</system:String>
+    <system:String x:Key="SerialPlaceholder">XXXXXXXX-XXXXXXXX</system:String>
+    <system:String x:Key="ActivateButton">Activate License</system:String>
+    <system:String x:Key="LicenseVerifying">Verifying...</system:String>
+    <system:String x:Key="LicenseVerifyingMessage">Verifying your license...</system:String>
+    <system:String x:Key="LicenseActivated">Activated!</system:String>
+    
+    <!-- License Errors -->
+    <system:String x:Key="LicenseNotFound">Serial number not found</system:String>
+    <system:String x:Key="LicenseAlreadyUsed">License already used on another device. Contact Admin.</system:String>
+    <system:String x:Key="LicenseLockedTitle">License Locked</system:String>
+    <system:String x:Key="LicenseLockedMessage">This license has been activated on another device. Please contact admin to transfer your license.</system:String>
+    <system:String x:Key="LicenseErrorGeneric">An error occurred. Please try again.</system:String>
+    <system:String x:Key="LicenseScriptError">Setup Error: Script Access Denied. Contact developer.</system:String>
+    <system:String x:Key="ConnectionFailed">Connection failed. Check your internet.</system:String>
+    <system:String x:Key="NoInternetTitle">No Internet Connection</system:String>
+    <system:String x:Key="NoInternetMessage">Internet connection is required to verify your license. Please check your connection and try again.</system:String>
+    <system:String x:Key="SerialEmpty">Serial code cannot be empty</system:String>
+    <system:String x:Key="RetryButton">Retry</system:String>
+    <system:String x:Key="QuitButton">Quit</system:String>
+    <system:String x:Key="OKButton">OK</system:String>
+
+</ResourceDictionary>

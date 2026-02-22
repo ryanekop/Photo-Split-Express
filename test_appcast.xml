@@ -1,0 +1,60 @@
+﻿<?xml version=1.0 encoding=utf-8?>
+<rss version=2.0 xmlns:sparkle=http://www.andymatuschak.org/xml-namespaces/sparkle>
+  <channel>
+    <title>Photo Split Express</title>
+    <link>https://github.com/ryanekop/Photo-Split-Express/releases</link>
+    <description>Photo Split Express Updates</description>
+    <language>en</language>
+    
+    <item>
+      <title>Version 1.1</title>
+      <pubDate>Sat, 15 Feb 2026 00:00:00 +0700</pubDate>
+      <sparkle:version>1.1.0</sparkle:version>
+      <sparkle:os>windows</sparkle:os>
+      <sparkle:minimumSystemVersion>10.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>Photo Split Express v1.1</h2>
+        <ul>
+          <li>New license activation system with online verification</li>
+          <li>Drag and drop overlay when dropping folders</li>
+          <li>Sound effects for success and error actions</li>
+          <li>Language preference now saved and remembered</li>
+          <li>Improved error messages with localization</li>
+          <li>Application icon and logo updates</li>
+          <li>Auto-update support via NetSparkle</li>
+        </ul>
+      ]]></description>
+      <enclosure 
+        url=https://github.com/ryanekop/Photo-Split-Express/releases/download/Windows-1.1/Photo.Split.Express.v1.1.exe
+        length=67598341
+        type=application/octet-stream
+      />
+    </item>
+    
+    <item>
+      <title>Version 1.0</title>
+      <pubDate>Sat, 01 Feb 2026 00:00:00 +0700</pubDate>
+      <sparkle:version>1.0.0</sparkle:version>
+      <sparkle:os>windows</sparkle:os>
+      <sparkle:minimumSystemVersion>10.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>Photo Split Express v1.0</h2>
+        <p>Initial release!</p>
+        <ul>
+          <li>Automatically split JPEG and RAW photos into separate folders</li>
+          <li>Drag and drop folder support</li>
+          <li>Process subfolders recursively</li>
+          <li>Multi-language support (Indonesian & English)</li>
+          <li>Modern WPF UI with dark mode support</li>
+        </ul>
+      ]]></description>
+      <enclosure 
+        url=https://github.com/ryanekop/Photo-Split-Express/releases/download/v1.0/Photo.Split.Express.v1.0.exe
+        length=0
+        type=application/octet-stream
+      />
+    </item>
+    
+  </channel>
+</rss>
+
